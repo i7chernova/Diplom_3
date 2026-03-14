@@ -31,11 +31,13 @@ public class UserApiClient {
 
     @Step("Получение токена пользователя")
     public String getToken(User user) {
-        return given()
+        Response response = given()
                 .header("Content-type", "application/json")
                 .baseUri(BASE_URL)
                 .body(user)
-                .when().post(LOGIN_PATH)
-                .then().extract().path("accessToken");
+                .when().post(LOGIN_PATH);
+
+        response.then().statusCode(200);
+        return response.jsonPath().getString("accessToken");
     }
 }

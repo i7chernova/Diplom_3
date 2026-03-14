@@ -28,6 +28,7 @@ public class RegistrationTest extends BaseTest {
         LoginPage loginPageAfterRegistration = registerPage.clickRegisterButton();
 
         assertTrue(loginPageAfterRegistration.isDisplayed(), "Страница входа не открылась после регистрации");
+        accessToken = userApiClient.getToken(testUser);
     }
 
     @ParameterizedTest
